@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook TV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tv.css">
+</head>
+<body>
+  <main class="screen" id="screen">
+    <header class="top">
+      <div class="brand" id="brand">Nook Cool Living</div>
+      <div class="top-right">
+        <span class="unit" id="unit"></span>
+        <span class="clock" id="clock"></span>
+        <div class="lang" id="langSwitch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="headline">Bienvenido.</h1>
+      <p class="sub" id="sub"></p>
+      <p class="note" id="note" hidden></p>
+    </section>
+
+    <section class="grid">
+      <article class="card activities" id="activities">
+        <div class="slides" id="slides"></div>
+        <div class="slide-caption">
+          <div class="kicker light" data-i18n="todo">Qué hacer en Medellín</div>
+          <div class="slide-name" id="slideName"></div>
+          <div class="slide-desc" id="slideDesc"></div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker" data-i18n="wifi">Wi-Fi</div>
+        <div class="card-body">
+          <div class="big" id="wifiSsid"></div>
+          <div class="small"><span data-i18n="password">Contraseña</span>: <strong id="wifiPass"></strong></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker" data-i18n="checkout">Check-out</div>
+        <div class="card-body">
+          <div class="big" id="checkout"></div>
+          <div class="small" data-i18n="checkoutHint">Deja las llaves y cierra la puerta</div>
+        </div>
+      </article>
+
+      <article class="card split">
+        <div class="split-text">
+          <div class="kicker" id="recoTitle">Almuerzo a la puerta</div>
+          <div class="card-body">
+            <div class="big" id="recoName"></div>
+            <div class="small" id="recoDesc"></div>
+            <div class="hint" id="recoHours"></div>
+          </div>
+        </div>
+        <img class="qr" id="recoQr" alt="" hidden>
+      </article>
+
+      <article class="card split">
+        <div class="split-text">
+          <div class="kicker" data-i18n="guide">Guía de Nook</div>
+          <div class="card-body">
+            <div class="big" data-i18n="guideTitle">Tu estadía en Medellín</div>
+            <div class="small" data-i18n="guideHint">Escanea el código con tu celular</div>
+          </div>
+        </div>
+        <img class="qr" id="guideQr" alt="" hidden>
+      </article>
+    </section>
+
+    <nav class="apps" id="apps" aria-label="Apps">
+      <span class="apps-label" data-i18n="watch">Ver ahora</span>
+    </nav>
+
+    <footer class="foot" id="foot"></footer>
+  </main>
+
+  <script>window.NOOK_STATIC = true;</script>
+  <script src="tv.js"></script>
+</body>
+</html>

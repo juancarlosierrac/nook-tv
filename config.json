@@ -1,0 +1,103 @@
+{
+  "brand": "Nook Cool Living",
+  "checkoutTime": "11:00",
+  "buildingName": "Nook Cool Living",
+  "city": "Medellín, Colombia",
+  "timezone": "America/Bogota",
+  "accentColor": "#c8734a",
+  "guideUrl": "https://www.nookcoolliving.com/guia",
+  "recommendation": {
+    "title": "Almuerzo a la puerta",
+    "name": "Casa Patrimonio",
+    "description": "Pide por WhatsApp y te lo llevan hasta la puerta",
+    "hours": "A 5 min caminando",
+    "url": "https://www.instagram.com/casapatrimonioprado/",
+    "titleEn": "Lunch to your door",
+    "descriptionEn": "Order on WhatsApp and they bring it to your door",
+    "hoursEn": "5 min walk"
+  },
+  "supportWhatsapp": "+57 311 635 1881",
+  "activitySeconds": 7,
+  "activities": [
+    {
+      "name": "Comuna 13",
+      "es": "Graffiti tour",
+      "en": "Graffiti tour",
+      "image": "comuna-13.jpg"
+    },
+    {
+      "name": "Provenza",
+      "es": "Cafés, restaurantes y vida nocturna",
+      "en": "Cafés, food and nightlife",
+      "image": "provenza.jpg"
+    },
+    {
+      "name": "Piedra del Peñol",
+      "es": "Guatapé · la mejor vista de Antioquia",
+      "en": "Guatapé · the best view in Antioquia",
+      "image": "piedra-de-el-penol.jpg"
+    },
+    {
+      "name": "Plaza Botero",
+      "es": "Las esculturas de Fernando Botero",
+      "en": "Fernando Botero's sculptures",
+      "image": "plaza-botero.jpg"
+    },
+    {
+      "name": "Jardín Botánico",
+      "es": "Naturaleza en el corazón de la ciudad",
+      "en": "Nature in the heart of the city",
+      "image": "jardin-botanico.jpg"
+    },
+    {
+      "name": "Parque Arví",
+      "es": "Bosque y senderos, se llega en Metrocable",
+      "en": "Forest trails, reached by cable car",
+      "image": "parque-arvi.jpg"
+    },
+    {
+      "name": "Pueblito Paisa",
+      "es": "Cerro Nutibara · vista de toda la ciudad",
+      "en": "Nutibara Hill · views over the city",
+      "image": "pueblito-paisa.jpg"
+    },
+    {
+      "name": "Museo El Castillo",
+      "es": "Castillo y jardines en El Poblado",
+      "en": "Castle and gardens in El Poblado",
+      "image": "el-castillo-museo-y-jardines.jpg"
+    }
+  ],
+  "apps": [
+    {
+      "name": "Netflix",
+      "package": "com.netflix.ninja",
+      "color": "#E50914",
+      "text": "#ffffff"
+    },
+    {
+      "name": "YouTube",
+      "package": "com.google.android.youtube.tv",
+      "color": "#ffffff",
+      "text": "#FF0000"
+    },
+    {
+      "name": "Prime Video",
+      "package": "com.amazon.amazonvideo.livingroom",
+      "color": "#00A8E1",
+      "text": "#ffffff"
+    },
+    {
+      "name": "Disney+",
+      "package": "com.disney.disneyplus",
+      "color": "#0E1F7A",
+      "text": "#ffffff"
+    }
+  ],
+  "wifiSsid": "NOOK_5G",
+  "wifiPassword": "nook2024",
+  "qr": {
+    "guide": "qr/guia.svg",
+    "reco": "qr/restaurante.svg"
+  }
+}

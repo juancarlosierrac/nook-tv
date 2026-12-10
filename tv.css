@@ -1,0 +1,233 @@
+/* Diseñado para 16:9 (1920x1080 o 960x540 en WebView). Todo escala con vw. */
+:root {
+  --bg: #f4efe8;
+  --card: #fffdf9;
+  --ink: #1d1b18;
+  --muted: #7a7168;
+  --line: #e6ded3;
+  --accent: #c8734a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Manrope', system-ui, sans-serif;
+  cursor: none;
+}
+
+/* La pantalla siempre es 16:9, como el TV. En una ventana más alta (p. ej. el navegador
+   del PC) queda centrada con franjas arriba/abajo en vez de estirarse. */
+body { display: flex; align-items: center; }
+.screen {
+  width: 100vw;
+  height: 56.25vw;
+  max-height: 100vh;
+  padding: 3.2vw 4vw 2.4vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1vw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.brand { font-weight: 700; color: var(--ink); }
+.top-right { display: flex; gap: 2vw; align-items: center; }
+.unit { color: var(--accent); font-weight: 700; }
+.clock { font-variant-numeric: tabular-nums; }
+
+.hero { margin-top: 2.4vw; }
+h1 {
+  font-family: 'Young Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 5.6vw;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.sub { margin-top: 0.8vw; font-size: 1.5vw; color: var(--muted); }
+.note {
+  margin-top: 1.2vw;
+  display: inline-block;
+  font-size: 1.3vw;
+  padding: 0.6vw 1.2vw;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+
+/* Selector de idioma: se maneja con las flechas y OK del control remoto */
+.lang {
+  display: flex;
+  gap: 0.3vw;
+  padding: 0.25vw;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+}
+.lang button {
+  font: inherit;
+  font-size: 0.95vw;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 99px;
+  padding: 0.35vw 0.9vw;
+  cursor: none;
+}
+.lang button.on { background: var(--ink); color: var(--bg); }
+.lang button:focus { outline: 0.2vw solid var(--accent); outline-offset: 0.15vw; }
+
+/* Distribución: [fotos] [Wi-Fi | Check-out] / [fotos] [Almuerzo | Guía]
+   Las tarjetas mantienen su tamaño natural. El saludo y la cuadrícula se centran
+   juntos en el alto disponible (márgenes auto), así no queda un hueco grande en medio. */
+.grid {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.3vw;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.2vw;
+  padding: 1.5vw 1.7vw;
+  min-width: 0;
+}
+.split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2vw;
+}
+.split-text { min-width: 0; }
+
+.kicker {
+  font-size: 0.95vw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.9vw;
+}
+.kicker.light { color: rgba(255, 255, 255, 0.85); margin-bottom: 0.3vw; }
+.big {
+  font-size: 2.1vw;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.small { margin-top: 0.4vw; font-size: 1.15vw; color: var(--muted); }
+.small strong { color: var(--ink); font-weight: 700; }
+.hint { margin-top: 0.5vw; font-size: 0.95vw; color: var(--accent); font-weight: 600; }
+
+.qr { width: 7vw; height: 7vw; flex: none; }
+
+/* ---------- Carrusel de actividades (ocupa el alto de las dos filas) ---------- */
+.activities {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #2a2520;
+}
+.slides, .slide { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.slide {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.slide.on { opacity: 1; animation: drift 9s ease-out forwards; }
+@keyframes drift {
+  from { transform: scale(1.0); }
+  to { transform: scale(1.06); }
+}
+.activities::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 65%;
+  background: linear-gradient(to top, rgba(20, 16, 12, 0.85), rgba(20, 16, 12, 0));
+  pointer-events: none;
+}
+.slide-caption {
+  position: absolute;
+  left: 1.5vw; right: 1.5vw; bottom: 1.2vw;
+  z-index: 1;
+  color: #fff;
+}
+.slide-name {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 1.9vw;
+  line-height: 1.1;
+}
+.slide-desc { margin-top: 0.25vw; font-size: 1vw; color: rgba(255, 255, 255, 0.85); }
+.dots { display: flex; gap: 0.4vw; margin-top: 0.8vw; }
+.dots span {
+  width: 0.45vw; height: 0.45vw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.4s;
+}
+.dots span.on { width: 1.3vw; border-radius: 0.25vw; background: #fff; }
+
+.foot {
+  margin-top: 1.4vw;
+  font-size: 1.05vw;
+  color: var(--muted);
+}
+.foot strong { color: var(--ink); }
+
+/* ---------- Apps de streaming ---------- */
+.apps {
+  margin-top: 1.3vw;
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+}
+.apps-label {
+  font-size: 0.95vw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-right: 0.4vw;
+}
+.app {
+  font: inherit;
+  font-size: 1.15vw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  height: 3.4vw;
+  min-width: 9vw;
+  padding: 0 1.4vw;
+  border-radius: 0.8vw;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: none;
+  transition: transform 0.15s ease;
+}
+.app:focus {
+  outline: 0.22vw solid var(--accent);
+  outline-offset: 0.2vw;
+  transform: scale(1.06);
+}
+
+[hidden] { display: none !important; }
