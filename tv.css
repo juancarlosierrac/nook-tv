@@ -1,5 +1,6 @@
 /* Diseñado para 16:9 (1920x1080 o 960x540 en WebView). Todo escala con vw. */
 :root {
+  color-scheme: only light; /* no dejar que el modo oscuro del TV invierta colores */
   --bg: #f4efe8;
   --card: #fffdf9;
   --ink: #1d1b18;
