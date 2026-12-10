@@ -238,6 +238,9 @@
     if (STATIC) {
       if (!aptId) return Promise.reject(new Error('sin apto'));
       return getJson('config.json?t=' + Date.now()).then(function (c) {
+        // Publicación nueva (otro diseño/código): recarga la página completa.
+        if (state.build && c.build && c.build !== state.build) { location.reload(); return; }
+        state.build = c.build;
         var v = JSON.stringify(c);
         if (v === state.version) return;
         state.version = v;

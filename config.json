@@ -99,5 +99,6 @@
   "qr": {
     "guide": "qr/guia.svg",
     "reco": "qr/restaurante.svg"
-  }
+  },
+  "build": "mxi0k12s"
 }
